@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialFlow AI | Content Management</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">S</span>
+            SocialFlow <span class="ai">AI</span>
+        </div>
+
+        <p class="menu-heading">WORKSPACE</p>
+
+        <nav>
+            <a href="#" class="nav-link active" data-page="dashboard">▦ Dashboard</a>
+            <a href="#" class="nav-link" data-page="calendar">▣ Content Calendar</a>
+            <a href="#" class="nav-link" data-page="clients">♙ Clients</a>
+            <a href="#" class="nav-link" data-page="posts">▤ All Posts</a>
+            <a href="#" class="nav-link" data-page="ai">✧ AI Caption Generator</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p class="menu-heading">ACCOUNT</p>
+            <a href="#" class="nav-link" data-page="settings">⚙ Settings</a>
+            <div class="profile">
+                <div class="avatar">SF</div>
+                <div>
+                    <strong>Social Manager</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Workspace / SocialFlow AI</p>
+                <h2 id="page-title">Dashboard</h2>
+            </div>
+            <div class="top-actions">
+                <span class="notification">●</span>
+                <button class="primary-btn" id="new-post-btn">+ Create Post</button>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page active-page">
+
+            <div class="welcome">
+                <div>
+                    <h1>Welcome back! 👋</h1>
+                    <p>Here's what's happening with your social media today.</p>
+                </div>
+                <span class="date-label" id="today-date"></span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <p>Total Posts</p>
+                    <h2 id="total-stat">6</h2>
+                    <small>Across all clients</small>
+                </div>
+                <div class="stat-card">
+                    <p>Scheduled Posts</p>
+                    <h2 id="scheduled-stat">2</h2>
+                    <small>Ready for publishing</small>
+                </div>
+                <div class="stat-card">
+                    <p>Pending Approval</p>
+                    <h2 id="pending-stat">2</h2>
+                    <small>Awaiting review</small>
+                </div>
+                <div class="stat-card">
+                    <p>Published Posts</p>
+                    <h2 id="published-stat">1</h2>
+                    <small>Successfully published</small>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Recent Posts</h3>
+                        <button class="text-btn" data-page="posts">View all</button>
+                    </div>
+                    <div id="recent-posts"></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Weekly Overview</h3>
+                    </div>
+                    <div class="weekly-number" id="weekly-total">6 Posts</div>
+                    <p class="muted">Currently in your planner</p>
+                    <div id="weekly-stats"></div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>My Clients</h3>
+                    <button class="text-btn" data-page="clients">View clients</button>
+                </div>
+                <div id="dashboard-clients" class="client-list"></div>
+            </div>
+        </section>
+
+        <!-- CALENDAR -->
+        <section id="calendar" class="page">
+            <div class="welcome">
+                <div>
+                    <h1>Content Calendar</h1>
+                    <p>Organize and track your scheduled social media posts.</p>
+                </div>
+                <button class="primary-btn" id="calendar-create">+ Add Post</button>
+            </div>
+
+            <div class="panel">
+                <div class="calendar-toolbar">
+                    <button class="secondary-btn" id="previous-month">← Previous</button>
+                    <h3 id="month-heading"></h3>
+                    <button class="secondary-btn" id="next-month">Next →</button>
+                </div>
+                <div class="calendar-grid" id="calendar-grid"></div>
+            </div>
+            <div class="panel calendar-legend">
+                <span><i class="dot approved-dot"></i> Approved</span>
+                <span><i class="dot pending-dot"></i> Pending</span>
+                <span><i class="dot draft-dot"></i> Draft</span>
+                <span><i class="dot posted-dot"></i> Posted</span>
+            </div>
+        </section>
+
+        <!-- CLIENTS -->
+        <section id="clients" class="page">
+            <div class="welcome">
+                <div>
+                    <h1>Clients</h1>
+                    <p>Manage your social media clients and their content.</p>
+                </div>
+                <button class="primary-btn" id="add-client-btn">+ Add Client</button>
+            </div>
+            <div id="client-management" class="client-management"></div>
+        </section>
+
+        <!-- POSTS -->
+        <section id="posts" class="page">
+            <div class="welcome">
+                <div>
+                    <h1>All Posts</h1>
+                    <p>Manage and track all your content in one place.</p>
+                </div>
+                <button class="primary-btn" id="posts-create">+ Create Post</button>
+            </div>
+
+            <div class="panel">
+                <div class="filters">
+                    <select id="client-filter">
+                        <option value="all">All Clients</option>
+                    </select>
+                    <select id="platform-filter">
+                        <option value="all">All Platforms</option>
+                        <option>Instagram</option>
+                        <option>Facebook</option>
+                        <option>LinkedIn</option>
+                    </select>
+                    <select id="status-filter">
+                        <option value="all">All Statuses</option>
+                        <option>Idea</option>
+                        <option>Draft</option>
+                        <option>Approved</option>
+                        <option>Posted</option>
+                    </select>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Post</th>
+                                <th>Client</th>
+                                <th>Platform</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="posts-table"></tbody>
+                    </table>
+                </div>
+                <p id="empty-posts" class="empty-message" hidden>No posts match your filters.</p>
+            </div>
+        </section>
+
+        <!-- AI PLANNER -->
+        <section id="ai" class="page">
+            <div class="welcome">
+                <div>
+                    <h1>AI Caption Generator ✨</h1>
+                    <p>Prepare captions and hashtags for your social media campaigns.</p>
+                </div>
+            </div>
+            <div class="panel generator-panel">
+                <h3>Caption Generator</h3>
+                <p class="muted">AI integration will be connected in Week 4.</p>
+
+                <label for="caption-brief">Describe your post</label>
+                <textarea id="caption-brief" placeholder="Example: Launching our new summer makeup collection..."></textarea>
+
+                <label for="caption-tone">Select tone</label>
+                <select id="caption-tone">
+                    <option>Professional</option>
+                    <option>Friendly</option>
+                    <option>Creative</option>
+                    <option>Funny</option>
+                </select>
+
+                <label for="caption-platform">Select platform</label>
+                <select id="caption-platform">
+                    <option>Instagram</option>
+                    <option>Facebook</option>
+                    <option>LinkedIn</option>
+                </select>
+
+                <button class="primary-btn" id="generate-preview">Generate Preview</button>
+                <div id="caption-preview" class="preview-box" hidden></div>
+            </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="settings" class="page">
+            <div class="welcome">
+                <div>
+                    <h1>Settings</h1>
+                    <p>Manage your workspace preferences.</p>
+                </div>
+            </div>
+            <div class="panel">
+                <h3>Workspace Information</h3>
+                <div class="placeholder-row">Application: SocialFlow AI</div>
+                <div class="placeholder-row">Theme: Modern Dark</div>
+                <div class="placeholder-row">Version: 1.0 – Week 1 Prototype</div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- CREATE POST MODAL -->
+<div class="modal-overlay" id="post-modal" hidden>
+    <div class="modal">
+        <div class="modal-header">
+            <h2>Create New Post</h2>
+            <button class="close-btn" id="close-modal">×</button>
+        </div>
+
+        <form id="post-form">
+            <label for="post-client">Client</label>
+            <select id="post-client" required></select>
+
+            <label for="post-platform">Platform</label>
+            <select id="post-platform" required>
+                <option>Instagram</option>
+                <option>Facebook</option>
+                <option>LinkedIn</option>
+            </select>
+
+            <label for="post-date">Scheduled Date</label>
+            <input type="date" id="post-date" required>
+
+            <label for="post-caption">Caption</label>
+            <textarea id="post-caption" placeholder="Write your post caption..." required></textarea>
+
+            <label for="post-status">Status</label>
+            <select id="post-status">
+                <option>Idea</option>
+                <option>Draft</option>
+                <option>Approved</option>
+                <option>Posted</option>
+            </select>
+
+            <button type="submit" class="primary-btn full-btn">Save Post</button>
+        </form>
+    </div>
+</div>
+
+<!-- ADD CLIENT MODAL -->
+<div class="modal-overlay" id="client-modal" hidden>
+    <div class="modal">
+        <div class="modal-header">
+            <h2>Add New Client</h2>
+            <button class="close-btn" id="close-client-modal">×</button>
+        </div>
+        <form id="client-form">
+            <label for="client-name">Client Name</label>
+            <input type="text" id="client-name" placeholder="Enter client name" required>
+            <label for="client-category">Business Category</label>
+            <input type="text" id="client-category" placeholder="Example: Fashion, Food, Technology" required>
+            <button type="submit" class="primary-btn full-btn">Add Client</button>
+        </form>
+    </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
